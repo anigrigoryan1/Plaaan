@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plaaan — Digital Templates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d1b3e;
+      --navy-mid: #162447;
+      --navy-light: #1f3a6e;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #f8f4ed;
+      --cream-dark: #ede8df;
+      --white: #ffffff;
+      --text-dark: #0d1b3e;
+      --text-mid: #4a5568;
+      --text-light: #8a96a8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      background: var(--cream);
+      border-bottom: 1px solid var(--cream-dark);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 36px;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-mid);
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--navy); }
+
+    .nav-cta {
+      background: var(--navy);
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: 500 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--navy-light) !important; color: var(--white) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: -100px; right: -80px;
+      width: 520px; height: 520px;
+      background: var(--navy);
+      border-radius: 50%;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .hero-bg2 {
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 300px; height: 300px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 620px;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-light);
+      padding: 5px 14px;
+      border-radius: 30px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--navy);
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero p {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--text-mid);
+      max-width: 480px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: var(--navy-light); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--navy);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1.5px solid var(--navy);
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover { background: var(--cream-dark); transform: translateY(-1px); }
+
+    .hero-visual {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 340px;
+      animation: fadeUp 1.1s ease 0.2s both;
+    }
+
+    /* TEMPLATE CARD PREVIEW */
+    .template-card-preview {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(13,27,62,0.14);
+      border: 1px solid rgba(13,27,62,0.07);
+    }
+
+    .tcp-header {
+      background: var(--navy);
+      padding: 18px 20px;
+    }
+
+    .tcp-header p { color: #9FB3D8; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+    .tcp-header h3 { color: var(--white); font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; }
+
+    .tcp-meta { display: flex; gap: 20px; margin-top: 12px; }
+    .tcp-meta div p:first-child { color: #9FB3D8; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .tcp-meta div p:last-child { color: #CBD5E8; font-size: 11px; margin-top: 2px; }
+
+    .tcp-body { padding: 16px 20px; }
+
+    .tcp-section { margin-bottom: 14px; }
+    .tcp-section-title { font-size: 10px; font-weight: 500; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+
+    .tcp-lines { display: flex; flex-direction: column; gap: 6px; }
+    .tcp-line { height: 1px; background: var(--cream-dark); }
+    .tcp-line.short { width: 60%; }
+
+    .tcp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .tcp-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      border-top: 1px solid var(--cream-dark);
+    }
+
+    .tcp-footer span { font-size: 10px; color: var(--text-light); }
+    .tcp-badge { background: #EAF0FB; color: var(--navy); font-size: 10px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+
+    /* STATS */
+    .stats {
+      display: flex;
+      gap: 40px;
+      padding: 0 5%;
+      margin-top: -20px;
+      margin-bottom: 80px;
+      flex-wrap: wrap;
+    }
+
+    .stat { text-align: left; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--navy); }
+    .stat-num span { color: var(--gold); }
+    .stat-label { font-size: 13px; color: var(--text-light); margin-top: 2px; }
+
+    /* SECTION */
+    section { padding: 80px 5%; }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--text-mid);
+      font-weight: 300;
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    /* PRODUCTS */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--cream-dark);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(13,27,62,0.12);
+    }
+
+    .product-thumb {
+      height: 160px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-thumb::after {
+      content: '';
+      position: absolute;
+      bottom: -30px; right: -30px;
+      width: 100px; height: 100px;
+      background: var(--gold);
+      opacity: 0.15;
+      border-radius: 50%;
+    }
+
+    .product-thumb-label {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .product-thumb-label small {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      color: #9FB3D8;
+      font-weight: 400;
+      margin-top: 4px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .product-info { padding: 18px 20px; }
+    .product-name { font-size: 15px; font-weight: 500; color: var(--navy); margin-bottom: 6px; }
+    .product-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; margin-bottom: 14px; font-weight: 300; }
+    .product-footer { display: flex; justify-content: space-between; align-items: center; }
+    .product-price { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--navy); }
+    .product-price small { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--text-light); font-weight: 300; }
+
+    .btn-buy {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-buy:hover { background: var(--navy-light); }
+
+    /* HOW IT WORKS */
+    .hiw { background: var(--navy); border-radius: 24px; padding: 60px; margin: 0 5%; }
+    .hiw .section-title { color: var(--white); }
+    .hiw .section-tag { color: var(--gold-light); }
+    .hiw .section-sub { color: #9FB3D8; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .step { position: relative; }
+
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: rgba(201,168,76,0.2);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .step h4 { font-size: 15px; font-weight: 500; color: var(--white); margin-bottom: 8px; }
+    .step p { font-size: 13px; color: #8a9ab8; line-height: 1.6; font-weight: 300; }
+
+    /* ABOUT */
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-visual {
+      background: var(--navy);
+      border-radius: 20px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .about-chip {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .about-chip-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .about-chip p { color: #CBD5E8; font-size: 13px; font-weight: 300; }
+    .about-chip span { color: var(--white); font-size: 13px; font-weight: 500; }
+
+    /* CONTACT */
+    .contact-inner {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 48px;
+      max-width: 560px;
+      border: 1px solid var(--cream-dark);
+    }
+
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 500; color: var(--navy); margin-bottom: 6px; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--cream-dark);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text-dark);
+      background: var(--cream);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--navy);
+    }
+
+    .form-group textarea { height: 100px; resize: none; }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      color: #9FB3D8;
+      padding: 40px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: gap;
+      margin-top: 80px;
+    }
+
+    footer .logo { color: var(--white); }
+    footer p { font-size: 13px; font-weight: 300; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero-visual { display: none; }
+      .hero { padding-top: 100px; }
+      nav ul { display: none; }
+      .about-inner { grid-template-columns: 1fr; }
+      .hiw { padding: 40px 24px; margin: 0; border-radius: 0; }
+      .stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">Plaa<span>n</span></a>
+    <ul>
+      <li><a href="#templates">Templates</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact" class="nav-cta">Get in touch</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-bg2"></div>
+    <div class="hero-content">
+      <span class="hero-tag">Digital Templates for iPad</span>
+      <h1>Design your <em>study life</em> with intention.</h1>
+      <p>Beautifully crafted GoodNotes and Notability templates for business and finance students who take their work seriously.</p>
+      <div class="hero-btns">
+        <a href="#templates" class="btn-primary">Browse templates</a>
+        <a href="#how" class="btn-secondary">How it works</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="template-card-preview">
+        <div class="tcp-header">
+          <p>Business Notes</p>
+          <h3>Lecture Notes</h3>
+          <div class="tcp-meta">
+            <div><p>Date</p><p>___________</p></div>
+            <div><p>Topic</p><p>___________</p></div>
+            <div><p>Course</p><p>___________</p></div>
+          </div>
+        </div>
+        <div class="tcp-body">
+          <div class="tcp-section">
+            <div class="tcp-section-title">Key concepts</div>
+            <div class="tcp-lines">
+              <div class="tcp-line"></div>
+              <div class="tcp-line short"></div>
+              <div class="tcp-line"></div>
+            </div>
+          </div>
+          <div class="tcp-section">
+            <div class="tcp-section-title">Formulas</div>
+            <div class="tcp-lines">
+              <div class="tcp-line short"></div>
+              <div class="tcp-line"></div>
+            </div>
+          </div>
+          <div class="tcp-section">
+            <div class="tcp-section-title">Main notes</div>
+            <div class="tcp-lines">
+              <div class="tcp-line"></div>
+              <div class="tcp-line"></div>
+              <div class="tcp-line short"></div>
+              <div class="tcp-line"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tcp-footer">
+          <span>Plaaan Templates</span>
+          <span class="tcp-badge">Finance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">12<span>+</span></div>
+      <div class="stat-label">Templates available</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">PDF<span>.</span></div>
+      <div class="stat-label">Instant download</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100<span>%</span></div>
+      <div class="stat-label">Digital, no printing</div>
+    </div>
+  </div>
+
+  <!-- TEMPLATES -->
+  <section id="templates">
+    <div class="section-tag">Shop</div>
+    <div class="section-title">Templates built for<br>serious students.</div>
+    <div class="section-sub">Every template is designed with real coursework in mind — finance, business, and everything in between.</div>
+
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-thumb">
+          <div class="product-thumb-label">Lecture Notes<small>Business & Finance</small></div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Lecture Notes Template</div>
+          <div class="product-desc">Sections for key concepts, formulas, main notes, and an exam flag. Built for fast, structured note-taking.</div>
+          <div class="product-footer">
+            <div class="product-price">$5 <small>USD</small></div>
+            <a href="#contact" class="btn-buy">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-thumb" style="background: #162447;">
+          <div class="product-thumb-label">Case Study<small>Analysis Framework</small></div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Case Study Framework</div>
+          <div class="product-desc">Structure your case analysis with problem, stakeholders, options, and recommendation sections.</div>
+          <div class="product-footer">
+            <div class="product-price">$5 <small>USD</small></div>
+            <a href="#contact" class="btn-buy">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-thumb" style="background: #1f3a6e;">
+          <div class="product-thumb-label">Weekly Planner<small>Student Edition</small></div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Weekly Study Planner</div>
+          <div class="product-desc">Plan your week with a clean layout — classes, deadlines, priorities, and a daily focus block.</div>
+          <div class="product-footer">
+            <div class="product-price">$4 <small>USD</small></div>
+            <a href="#contact" class="btn-buy">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-thumb" style="background: #0d1b3e;">
+          <div class="product-thumb-label">Finance Bundle<small>3 Templates</small></div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Finance Student Bundle</div>
+          <div class="product-desc">Lecture Notes + Case Study + Weekly Planner. Everything you need in one discounted pack.</div>
+          <div class="product-footer">
+            <div class="product-price">$12 <small>USD</small></div>
+            <a href="#contact" class="btn-buy">Order →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <div class="hiw" id="how">
+    <div class="section-tag">Process</div>
+    <div class="section-title">Simple. Fast. Yours.</div>
+    <div class="section-sub">No waiting. No complicated setup. Just download and start using.</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Choose a template</h4>
+        <p>Browse the shop and pick the template that fits your course or workflow.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Send a DM or message</h4>
+        <p>Reach out via Instagram or the contact form with your order.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Pay & receive</h4>
+        <p>Complete payment and get your PDF template instantly via email or Drive link.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Import & use</h4>
+        <p>Drop it into GoodNotes or Notability and start taking better notes today.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div>
+        <div class="section-tag">About Plaaan</div>
+        <div class="section-title">Made by a student,<br>for students.</div>
+        <p style="font-size:16px; color: var(--text-mid); line-height:1.8; font-weight:300; margin-bottom:24px;">Plaaan was born from the frustration of ugly, unorganized notes. Every template is designed with real business coursework in mind — clean, functional, and actually beautiful to use on your iPad.</p>
+        <p style="font-size:16px; color: var(--text-mid); line-height:1.8; font-weight:300;">All templates are delivered as ready-to-import PDFs compatible with GoodNotes 5, GoodNotes 6, and Notability.</p>
+      </div>
+      <div class="about-visual">
+        <div class="about-chip">
+          <div class="about-chip-dot"></div>
+          <p><span>Compatible with</span> GoodNotes 5 & 6</p>
+        </div>
+        <div class="about-chip">
+          <div class="about-chip-dot"></div>
+          <p><span>Format:</span> PDF, instant download</p>
+        </div>
+        <div class="about-chip">
+          <div class="about-chip-dot"></div>
+          <p><span>Designed for</span> Business & Finance students</p>
+        </div>
+        <div class="about-chip">
+          <div class="about-chip-dot"></div>
+          <p><span>Payment via</span> PayPal, Wise, or transfer</p>
+        </div>
+        <div class="about-chip">
+          <div class="about-chip-dot"></div>
+          <p><span>Delivery:</span> Email or Google Drive link</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="background: var(--cream-dark); margin: 0; padding: 80px 5%;">
+    <div class="section-tag">Contact</div>
+    <div class="section-title">Ready to order?</div>
+    <div class="section-sub">Send a message and get your template within 24 hours.</div>
+    <div class="contact-inner">
+      <div class="form-group">
+        <label>Your name</label>
+        <input type="text" placeholder="e.g. Sarah" />
+      </div>
+      <div class="form-group">
+        <label>Email address</label>
+        <input type="email" placeholder="sarah@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Which template are you ordering?</label>
+        <input type="text" placeholder="e.g. Finance Student Bundle" />
+      </div>
+      <div class="form-group">
+        <label>Anything else?</label>
+        <textarea placeholder="Any questions or custom requests..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%; border:none; cursor:pointer; font-size:15px;" onclick="alert('Thanks! This form will be connected to your email once live.')">Send order →</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="logo">Plaa<span style="color:var(--gold)">n</span></a>
+    <p>© 2026 Plaaan. All rights reserved.</p>
+    <p>Digital templates for iPad · Worldwide delivery</p>
+  </footer>
+
+</body>
+</html>
